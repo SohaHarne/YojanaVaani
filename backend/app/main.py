@@ -134,16 +134,35 @@ def chat(payload: ChatRequest) -> dict[str, Any]:
         )
         updated_profile = turn["updated_profile"]
         reply = turn["reply"]
-    except Exception as exc:
+   
+    except Exception:
         updated_profile = dict(payload.profile)
-        lowered = payload.message.lower()
-        if "farmer" in lowered or "शेतकरी" in payload.message or "किसान" in payload.message:
-            updated_profile["occupation"] = "farmer"
-        if "student" in lowered or "विद्यार्थी" in payload.message or "छात्र" in payload.message:
-            updated_profile["occupation"] = "student"
-        reply = (
-            f"AI fallback ({exc}): Got it. Check your results tab or share age, occupation, income, or land."
+
+        # Keep the chatbot useful even when Gemini is unavailable.
+        fallback_replies = {
+            "en": (
+                "I'm having trouble connecting to the AI service right now. "
+                "Your information is still available. Please tell me your "
+                "age, occupation, annual income, or land ownership so I can "
+                "help you explore relevant schemes."
+            ),
+            "hi": (
+                "अभी AI सेवा से जुड़ने में समस्या हो रही है। "
+                "आपकी जानकारी सुरक्षित है। कृपया अपनी उम्र, व्यवसाय, "
+                "वार्षिक आय या जमीन की जानकारी बताएं।"
+            ),
+            "mr": (
+                "सध्या AI सेवेशी जोडण्यात अडचण येत आहे. "
+                "तुमची माहिती सुरक्षित आहे. कृपया तुमचे वय, व्यवसाय, "
+                "वार्षिक उत्पन्न किंवा जमिनीची माहिती सांगा."
+            ),
+        }
+
+        reply = fallback_replies.get(
+            payload.language,
+            fallback_replies["en"],
         )
+
 
     final_eval = evaluate_schemes(updated_profile, SCHEMES)
     checklist_data = build_checklist(final_eval["eligible"])

@@ -1,6 +1,7 @@
 [
   {
     "id": "pm_kisan",
+    "verification_required": true,
     "name": {
       "en": "PM-KISAN Samman Nidhi",
       "hi": "पीएम-किसान सम्मान निधि",
@@ -16,14 +17,17 @@
       { "field": "occupation", "op": "eq", "value": "farmer" },
       { "field": "land_acres", "op": "gte", "value": 0.01 },
       { "field": "is_govt_employee", "op": "eq", "value": false }
+      
     ],
     "documents": ["id_proof", "land_record_7_12", "bank_passbook"],
     "apply_at": ["csc", "tehsil_office"],
     "official_url": "https://pmkisan.gov.in/",
     "last_verified": "2026-12-06"
+    
   },
   {
     "id": "mahadbt_post_matric",
+    "verification_required": true,
     "name": {
       "en": "MahaDBT Post-Matric Scholarship",
       "hi": "महाडीबीटी पोस्ट-मैट्रिक छात्रवृत्ति",
@@ -46,6 +50,7 @@
   },
   {
     "id": "mahadbt_ebc_rajarshi_shahu",
+    "verification_required": true,
     "name": {
       "en": "Rajarshi Chhatrapati Shahu Maharaj EBC Scholarship",
       "hi": "राजर्षि छत्रपति शाहू महाराज ईबीसी छात्रवृत्ति",
@@ -68,6 +73,7 @@
   },
   {
     "id": "nsap_old_age_pension",
+    "verification_required": true,
     "name": {
       "en": "Indira Gandhi National Old Age Pension",
       "hi": "इंदिरा गांधी राष्ट्रीय वृद्धावस्था पेंशन",
@@ -90,6 +96,7 @@
   },
   {
     "id": "pm_svanidhi_street_vendor",
+    "verification_required": true,
     "name": {
       "en": "PM SVANidhi Micro-Credit for Street Vendors",
       "hi": "पीएम स्वनिधि स्ट्रीट वेंडर ऋण योजना",
@@ -112,6 +119,7 @@
   },
   {
     "id": "ayushman_bharat_pmjay",
+    "verification_required": true,
     "name": {
       "en": "Ayushman Bharat PM-JAY Health Cover",
       "hi": "आयुष्मान भारत पीएम-जेएवाई स्वास्थ्य सुरक्षा",

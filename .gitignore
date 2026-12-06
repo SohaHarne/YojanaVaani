@@ -1,37 +1,19 @@
 
-# Environment variables and secrets
+# Secrets
 .env
 .env.*
 !.env.example
 
-# Python virtual environments
-.venv/
-venv/
-ENV/
-env/
-
-# Python cache files
+# Python
 __pycache__/
 *.py[cod]
-*.pyo
+.venv/
+venv/
 
-# Frontend dependencies and build output
+# Node
 node_modules/
 dist/
-build/
 
-# IDE and editor files
-.vscode/
-.idea/
-
-# Operating system files
+# Local files
 .DS_Store
-Thumbs.db
-desktop.ini
-
-# Logs
 *.log
-
-# Local databases and temporary files
-*.sqlite3
-*.db

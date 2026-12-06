@@ -13,6 +13,7 @@ export default function App() {
     eligible: [],
     need_more_info: [],
     not_eligible: [],
+    needs_official_verification: [],
   });
   const [checklist, setChecklist] = useState({
     for_all_schemes: [],
@@ -89,6 +90,7 @@ async function sendMessage(textToSend) {
         eligible: [],
         need_more_info: [],
         not_eligible: [],
+         needs_official_verification: [],
       }
     );
     setChecklist(
@@ -415,6 +417,53 @@ function fetchNearestOffices() {
     </div>
   </div>
 )}
+
+<div className="card">
+  <h2>Needs Official Verification</h2>
+  <p className="subtitle">
+    These schemes need confirmation from official government
+    sources before their eligibility can be relied upon.
+  </p>
+
+  {(eligibility.needs_official_verification || []).length === 0 ? (
+    <p className="subtitle">
+      No schemes currently require additional verification.
+    </p>
+  ) : (
+    eligibility.needs_official_verification.map((scheme) => (
+      <div
+        key={scheme.id}
+        style={{
+          borderTop: "1px solid #e2e8f0",
+          paddingTop: "12px",
+          marginTop: "12px",
+        }}
+      >
+        <h3>{scheme.name?.[lang] || scheme.name?.en || scheme.id}</h3>
+
+        <p style={{ color: "#b45309", fontWeight: 600 }}>
+          Official verification required
+        </p>
+
+        {scheme.benefit && (
+          <p>
+            {scheme.benefit?.[lang] || scheme.benefit?.en}
+          </p>
+        )}
+
+        {scheme.official_url && (
+          <a
+            href={scheme.official_url}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Visit official website
+          </a>
+        )}
+      </div>
+    ))
+  )}
+</div>
 
     
   
