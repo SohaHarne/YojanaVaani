@@ -1,0 +1,72 @@
+[
+  {
+    "id": "office_wagholi_csc",
+    "type": "csc",
+    "name": {
+      "en": "Wagholi Aaple Sarkar Seva Kendra (CSC)",
+      "hi": "वाघोली आपले सरकार सेवा केंद्र (CSC)",
+      "mr": "वाघोली आपले सरकार सेवा केंद्र (CSC)"
+    },
+    "address": "Nagar Road, Near Wagholi Bus Stop, Wagholi, Pune",
+    "lat": 18.5802,
+    "lng": 73.9787,
+    "timings": "Mon-Sat 09:30-18:30",
+    "services": ["income_certificate", "domicile_certificate", "scheme_applications"]
+  },
+  {
+    "id": "office_kharadi_aaple_sarkar",
+    "type": "aaple_sarkar",
+    "name": {
+      "en": "Kharadi Maha e-Seva Kendra",
+      "hi": "खराडी महा ई-सेवा केंद्र",
+      "mr": "खराडी महा ई-सेवा केंद्र"
+    },
+    "address": "Mundhwa-Kharadi Road, Kharadi, Pune",
+    "lat": 18.5515,
+    "lng": 73.9348,
+    "timings": "Mon-Sat 10:00-18:00",
+    "services": ["income_certificate", "domicile_certificate", "scheme_applications"]
+  },
+  {
+    "id": "office_viman_nagar_ward",
+    "type": "municipal_ward_office",
+    "name": {
+      "en": "PMC Nagar Road - Vadgaonsheri Ward Office",
+      "hi": "पुणे मनपा नगर रोड - वडगावशेरी क्षेत्रीय कार्यालय",
+      "mr": "पुणे मनपा नगर रोड - वडगावशेरी क्षेत्रीय कार्यालय"
+    },
+    "address": "Nagar Road, Vimannagar Chowk, Pune",
+    "lat": 18.5679,
+    "lng": 73.9143,
+    "timings": "Mon-Fri 10:00-17:30",
+    "services": ["vending_certificate", "scheme_applications"]
+  },
+  {
+    "id": "office_haveli_tehsil",
+    "type": "tehsil_office",
+    "name": {
+      "en": "Haveli Tehsil Office (Talathi / Revenue)",
+      "hi": "हवेली तहसील कार्यालय",
+      "mr": "हवेली तहसील कार्यालय"
+    },
+    "address": "Station Road, Near Pune Railway Station, Pune",
+    "lat": 18.5289,
+    "lng": 73.8744,
+    "timings": "Mon-Fri 10:00-17:30",
+    "services": ["land_record_7_12", "income_certificate", "domicile_certificate"]
+  },
+  {
+    "id": "office_lonikand_talathi",
+    "type": "tehsil_office",
+    "name": {
+      "en": "Lonikand Talathi Sajja Office",
+      "hi": "लोणीकंद तलाठी सज्जा कार्यालय",
+      "mr": "लोणीकंद तलाठी सज्जा कार्यालय"
+    },
+    "address": "Pune-Ahmednagar Highway, Lonikand, Pune",
+    "lat": 18.6134,
+    "lng": 74.0175,
+    "timings": "Mon-Fri 10:30-17:00",
+    "services": ["land_record_7_12", "income_certificate"]
+  }
+]

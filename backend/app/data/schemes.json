@@ -1,0 +1,134 @@
+[
+  {
+    "id": "pm_kisan",
+    "name": {
+      "en": "PM-KISAN Samman Nidhi",
+      "hi": "पीएम-किसान सम्मान निधि",
+      "mr": "पीएम-किसान सन्मान निधी"
+    },
+    "category": "agriculture",
+    "benefit": {
+      "en": "Rs. 6,000 per year in three installments of Rs. 2,000",
+      "hi": "₹2,000 की तीन किस्तों में प्रति वर्ष ₹6,000",
+      "mr": "₹2,000 च्या तीन हप्त्यांत प्रति वर्ष ₹6,000"
+    },
+    "rules": [
+      { "field": "occupation", "op": "eq", "value": "farmer" },
+      { "field": "land_acres", "op": "gte", "value": 0.01 },
+      { "field": "is_govt_employee", "op": "eq", "value": false }
+    ],
+    "documents": ["id_proof", "land_record_7_12", "bank_passbook"],
+    "apply_at": ["csc", "tehsil_office"],
+    "official_url": "https://pmkisan.gov.in/",
+    "last_verified": "2026-12-06"
+  },
+  {
+    "id": "mahadbt_post_matric",
+    "name": {
+      "en": "MahaDBT Post-Matric Scholarship",
+      "hi": "महाडीबीटी पोस्ट-मैट्रिक छात्रवृत्ति",
+      "mr": "महाडीबीटी मॅट्रिकोत्तर शिष्यवृत्ती"
+    },
+    "category": "education",
+    "benefit": {
+      "en": "Tuition fee reimbursement and maintenance allowance",
+      "hi": "शिक्षण शुल्क प्रतिपूर्ति और निर्वाह भत्ता",
+      "mr": "शिक्षण शुल्क प्रतिपूर्ती आणि निर्वाह भत्ता"
+    },
+    "rules": [
+      { "field": "occupation", "op": "eq", "value": "student" },
+      { "field": "annual_income", "op": "lte", "value": 250000 }
+    ],
+    "documents": ["id_proof", "income_certificate", "domicile_certificate", "bank_passbook"],
+    "apply_at": ["csc", "aaple_sarkar"],
+    "official_url": "https://mahadbt.maharashtra.gov.in/",
+    "last_verified": "2026-12-06"
+  },
+  {
+    "id": "mahadbt_ebc_rajarshi_shahu",
+    "name": {
+      "en": "Rajarshi Chhatrapati Shahu Maharaj EBC Scholarship",
+      "hi": "राजर्षि छत्रपति शाहू महाराज ईबीसी छात्रवृत्ति",
+      "mr": "राजर्षी छत्रपती शाहू महाराज ईबीसी शिष्यवृत्ती"
+    },
+    "category": "education",
+    "benefit": {
+      "en": "50% tuition and exam fee waiver for eligible Maharashtra students",
+      "hi": "पात्र महाराष्ट्र छात्रों के लिए 50% शिक्षण और परीक्षा शुल्क माफी",
+      "mr": "पात्र महाराष्ट्र विद्यार्थ्यांसाठी 50% शिक्षण व परीक्षा शुल्क सवलत"
+    },
+    "rules": [
+      { "field": "occupation", "op": "eq", "value": "student" },
+      { "field": "annual_income", "op": "lte", "value": 800000 }
+    ],
+    "documents": ["id_proof", "income_certificate", "domicile_certificate", "bank_passbook"],
+    "apply_at": ["csc", "aaple_sarkar"],
+    "official_url": "https://mahadbt.maharashtra.gov.in/",
+    "last_verified": "2026-12-06"
+  },
+  {
+    "id": "nsap_old_age_pension",
+    "name": {
+      "en": "Indira Gandhi National Old Age Pension",
+      "hi": "इंदिरा गांधी राष्ट्रीय वृद्धावस्था पेंशन",
+      "mr": "इंदिरा गांधी राष्ट्रीय वृद्धापकाळ निवृत्तिवेतन"
+    },
+    "category": "social_security",
+    "benefit": {
+      "en": "Monthly pension support for eligible senior citizens",
+      "hi": "पात्र वरिष्ठ नागरिकों के लिए मासिक पेंशन सहायता",
+      "mr": "पात्र ज्येष्ठ नागरिकांसाठी मासिक निवृत्तिवेतन सहाय्य"
+    },
+    "rules": [
+      { "field": "age", "op": "gte", "value": 60 },
+      { "field": "annual_income", "op": "lte", "value": 100000 }
+    ],
+    "documents": ["id_proof", "age_proof", "income_certificate", "bank_passbook"],
+    "apply_at": ["tehsil_office", "aaple_sarkar"],
+    "official_url": "https://nsap.nic.in/",
+    "last_verified": "2026-12-06"
+  },
+  {
+    "id": "pm_svanidhi_street_vendor",
+    "name": {
+      "en": "PM SVANidhi Micro-Credit for Street Vendors",
+      "hi": "पीएम स्वनिधि स्ट्रीट वेंडर ऋण योजना",
+      "mr": "पीएम स्वनिधी पथविक्रेता कर्ज योजना"
+    },
+    "category": "livelihood",
+    "benefit": {
+      "en": "Collateral-free working capital micro-loan with interest subsidy",
+      "hi": "ब्याज सब्सिडी के साथ बिना गारंटी कार्यशील पूंजी सूक्ष्म ऋण",
+      "mr": "व्याज अनुदानासह विनातारण खेळते भांडवल सूक्ष्म कर्ज"
+    },
+    "rules": [
+      { "field": "occupation", "op": "eq", "value": "street_vendor" },
+      { "field": "age", "op": "gte", "value": 18 }
+    ],
+    "documents": ["id_proof", "vending_certificate", "bank_passbook"],
+    "apply_at": ["csc", "municipal_ward_office"],
+    "official_url": "https://pmsvanidhi.mohua.gov.in/",
+    "last_verified": "2026-12-06"
+  },
+  {
+    "id": "ayushman_bharat_pmjay",
+    "name": {
+      "en": "Ayushman Bharat PM-JAY Health Cover",
+      "hi": "आयुष्मान भारत पीएम-जेएवाई स्वास्थ्य सुरक्षा",
+      "mr": "आयुष्मान भारत पीएम-जेएवाय आरोग्य संरक्षण"
+    },
+    "category": "health",
+    "benefit": {
+      "en": "Health coverage up to Rs. 5 lakh per family per year",
+      "hi": "प्रति परिवार प्रति वर्ष ₹5 लाख तक का स्वास्थ्य कवरेज",
+      "mr": "प्रति कुटुंब प्रति वर्ष ₹5 लाखांपर्यंत आरोग्य संरक्षण"
+    },
+    "rules": [
+      { "field": "annual_income", "op": "lte", "value": 120000 }
+    ],
+    "documents": ["id_proof", "ration_card", "income_certificate"],
+    "apply_at": ["csc", "aaple_sarkar"],
+    "official_url": "https://beneficiary.nha.gov.in/",
+    "last_verified": "2026-12-06"
+  }
+]
