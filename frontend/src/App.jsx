@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { LANG_TO_LOCALE, UI_STRINGS } from "./data/uiStrings";
 
-const API_BASE = "http://127.0.0.1:8000";
+const API_BASE = "https://yojanavaani-backend-vvzk.onrender.com";
 
 export default function App() {
   const [screen, setScreen] = useState("language");
