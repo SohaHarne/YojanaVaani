@@ -75,3 +75,35 @@ export const LANG_TO_LOCALE = {
   hi: "hi-IN",
   mr: "mr-IN",
 };
+export const DOCUMENT_LABELS = {
+  en: {
+    id_proof: "Identity Proof (Aadhaar Card)",
+    land_record_7_12: "Land Record (7/12 Extract)",
+    bank_passbook: "Bank Passbook",
+    income_certificate: "Income Certificate",
+    domicile_certificate: "Domicile Certificate",
+    age_proof: "Age Proof",
+    vending_certificate: "Street Vendor Certificate",
+    ration_card: "Ration Card",
+  },
+  hi: {
+    id_proof: "पहचान प्रमाण (आधार कार्ड)",
+    land_record_7_12: "भूमि रिकॉर्ड (7/12 उतारा)",
+    bank_passbook: "बैंक पासबुक",
+    income_certificate: "आय प्रमाण पत्र",
+    domicile_certificate: "निवास प्रमाण पत्र",
+    age_proof: "आयु प्रमाण पत्र",
+    vending_certificate: "स्ट्रीट वेंडर प्रमाण पत्र",
+    ration_card: "राशन कार्ड",
+  },
+  mr: {
+    id_proof: "ओळखपत्र (आधार कार्ड)",
+    land_record_7_12: "जमिनीचा उतारा (7/12)",
+    bank_passbook: "बँक पासबुक",
+    income_certificate: "उत्पन्नाचा दाखला",
+    domicile_certificate: "अधिवास प्रमाणपत्र",
+    age_proof: "वयाचा पुरावा",
+    vending_certificate: "पथविक्रेता प्रमाणपत्र",
+    ration_card: "रेशन कार्ड",
+  },
+};

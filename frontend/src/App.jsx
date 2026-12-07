@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
-import { LANG_TO_LOCALE, UI_STRINGS } from "./data/uiStrings";
+import { LANG_TO_LOCALE, UI_STRINGS, DOCUMENT_LABELS } from "./data/uiStrings";
 
-const API_BASE = "https://yojanavaani-backend-vvzk.onrender.com";
+const API_BASE = "http://127.0.0.1:8000";
 
 export default function App() {
   const [screen, setScreen] = useState("language");
@@ -127,7 +127,12 @@ async function sendMessage(textToSend) {
       const evalData = await res.json();
       setEligibility(evalData);
 
-      const ids = (evalData.eligible || []).map((s) => s.id).join(",");
+      const relevantSchemes = [
+  ...(evalData.eligible || []),
+  ...(evalData.needs_official_verification || []),
+];
+
+const ids = relevantSchemes.map((scheme) => scheme.id).join(",");
       const chkRes = await fetch(
         `${API_BASE}/checklist?scheme_ids=${encodeURIComponent(ids)}`
       );
@@ -420,6 +425,7 @@ function fetchNearestOffices() {
 
 <div className="card">
   <h2>Needs Official Verification</h2>
+
   <p className="subtitle">
     These schemes need confirmation from official government
     sources before their eligibility can be relied upon.
@@ -451,6 +457,24 @@ function fetchNearestOffices() {
           </p>
         )}
 
+        <div className="scheme-documents">
+          <strong>
+            {t.requiredDocuments}
+          </strong>
+
+          {scheme.documents?.length > 0 ? (
+            <ul>
+              {scheme.documents.map((doc) => (
+                <li key={doc}>
+                  {DOCUMENT_LABELS[lang]?.[doc] || doc}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p>No document information available.</p>
+          )}
+        </div>
+
         {scheme.official_url && (
           <a
             href={scheme.official_url}
@@ -464,42 +488,9 @@ function fetchNearestOffices() {
     ))
   )}
 </div>
-
-    
-  
     
 
-          <div className="card">
-            <h2>{t.eligibleTitle}</h2>
-            {eligibility.eligible.length === 0 ? (
-              <p className="subtitle" style={{ marginTop: "8px" }}>
-                No fully matched schemes yet. Answer more questions in Chat or adjust filters.
-              </p>
-            ) : (
-              eligibility.eligible.map((scheme) => (
-                <div
-                  key={scheme.id}
-                  style={{ borderTop: "1px solid #e2e8f0", paddingTop: "12px", marginTop: "12px" }}
-                >
-                  <h3>{scheme.name?.[lang] || scheme.name?.en}</h3>
-                  <p style={{ color: "#047857", fontWeight: 600 }}>
-                    {scheme.benefit?.[lang] || scheme.benefit?.en}
-                  </p>
-                  <ul className="list">
-                    {(scheme.matched_reasons || []).map((r, i) => (
-                      <li key={i}>{r}</li>
-                    ))}
-                  </ul>
-                  {scheme.official_url && (
-                    <a href={scheme.official_url} target="_blank" rel="noreferrer">
-                      {scheme.official_url}
-                    </a>
-                  )}
-                </div>
-              ))
-            )}
-          </div>
-
+          
           <div className="card">
             <div className="section-header">
               <h2>{t.checklistTitle}</h2>
